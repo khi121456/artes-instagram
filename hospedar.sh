@@ -13,7 +13,7 @@ for f in "$@"; do
   nomes+=("$nome")
 done
 cd "$raiz"; git add -- "${nomes[@]}"
-git diff --cached --quiet -- "${nomes[@]}" || git commit -qm "Adiciona arte aprovada" -- "${nomes[@]}"
+git diff --cached --quiet -- "${nomes[@]}" || git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Adiciona arte aprovada" -- "${nomes[@]}"
 git push -q origin HEAD:main
 repo=$(git remote get-url origin | sed -E 's#^.*github\.com[:/]##; s#\.git$##'); versao=$(git rev-parse HEAD)
 for n in "${nomes[@]}"; do
